@@ -194,6 +194,51 @@ function BorrarEtiquetasHandler(){
         repintar();
     }
 }
+
+function manejarSubmit(event){
+    event.preventDefault()
+
+    let formulario = event.currentTarget;
+
+    let descripcion = formulario.descripcion.value;
+    let valor = Number(formulario.valor.value);
+    let fecha = formulario.fecha.value;
+    let etiquetas = formulario.descripcion.value;
+
+    let gasto = new gp.CrearGasto(descripcion, valor, fecha, ...etiquetas.split(","));
+
+    gp.anyadirGasto(gasto);
+
+    repintar();
+
+    document.getElementById("anyadirgasto-formulario").disabled = false;
+    };
+
+function CancelarHandle(){
+    this.handleEvent = function(event){
+        this.formulario.remove();
+        event.currentTarget.disabled = false;
+    }
+}
+
+function nuevoGastoWebFormulario(){
+    let plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
+    let formulario = plantillaFormulario.querySelector("form");
+
+    formulario.addEventListener("submit", manejarSubmit)
+
+    let botonCancelar = formulario.querySelector("button.cancelar");
+    let manejadorCancelar = new CancelarHandle();
+    manejadorCancelar.formulario = formulario;
+    manejadorCancelar.boton = document.getElementById("anyadirgasto-formulario");
+    botonCancelar.addEventListener("click", manejadorCancelar);
+
+    document.getElementById("anyadirgasto-formulario").disabled = true;
+    document.getElementById("controlesprincipales").append(plantillaFormulario);
+}
+
+document.getElementById("anyadirgasto-formulario").addEventListener("click", nuevoGastoWebFormulario);
+
 export {
         mostrarDatoEnId,
         mostrarGastoWeb,
