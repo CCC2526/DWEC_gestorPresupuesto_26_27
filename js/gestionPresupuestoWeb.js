@@ -217,7 +217,7 @@ function manejarSubmit(event){
 function CancelarHandle(){
     this.handleEvent = function(event){
         this.formulario.remove();
-        event.currentTarget.disabled = false;
+        this.boton.disabled = false;
     }
 }
 
