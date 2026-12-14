@@ -287,7 +287,7 @@ function EditarHandleFormulario(){
     formulario.valor.value = this.gasto.valor;
     let fecha = new Date(this.gasto.fecha);
 
-    formulario.elements.fecha.value =
+    formulario.fecha.value =
     fecha.getFullYear() + "-" +
     String(fecha.getMonth() + 1).padStart(2, "0") + "-" +
     String(fecha.getDate()).padStart(2, "0");
@@ -303,9 +303,7 @@ function EditarHandleFormulario(){
 
         manejadorCancelar.formulario = formulario;
         manejadorCancelar.boton = event.currentTarget;
-
-        formulario.querySelector("button.cancelar")
-            .addEventListener("click", manejadorCancelar);
+        formulario.querySelector("button.cancelar").addEventListener("click", manejadorCancelar);
 
         event.currentTarget.disabled = true;
 
