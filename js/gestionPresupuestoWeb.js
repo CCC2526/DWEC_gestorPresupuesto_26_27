@@ -57,6 +57,17 @@ function mostrarGastoWeb(idElemento, gasto) {
     botonEditar.addEventListener("click", editarHandler);
     divGasto.append(botonEditar);
 
+    const botonEditarFormulario = document.createElement('button');
+    botonEditarFormulario.type = "button";
+    botonEditarFormulario.setAttribute('class', 'gasto-editar-formulario');
+    botonEditarFormulario.textContent = "Editar (formulario)";
+    
+    let editarHandlerFormulario = new EditarHandleFormulario();
+    editarHandlerFormulario.gasto = gasto;
+
+    botonEditar.addEventListener("click", editarHandler);
+    divGasto.append(botonEditar);
+
     const botonBorrar = document.createElement('button');
     botonBorrar.type = "button";
     botonBorrar.setAttribute('class', 'gasto-borrar');
@@ -238,6 +249,8 @@ function nuevoGastoWebFormulario(){
 }
 
 document.getElementById("anyadirgasto-formulario").addEventListener("click", nuevoGastoWebFormulario);
+
+
 
 export {
         mostrarDatoEnId,
